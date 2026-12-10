@@ -1,3 +1,7 @@
+const navbar = document.getElementById('navbar');
+const onScroll = () => navbar.classList.toggle('scrolled', window.scrollY > 40);
+window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
 const player = document.querySelector('#film-player');
 const screen = player.querySelector('.screen');
 const playerTitle = player.querySelector('#player-title');
