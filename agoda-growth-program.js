@@ -4,12 +4,85 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
+  const preview = document.querySelector('.story-preview');
+  let activeFilm;
+
+  function closeFilm() {
+    if (!activeFilm) return;
+    activeFilm.frame.remove();
+    activeFilm.link.hidden = false;
+    activeFilm = null;
+  }
+
+  const previewImage = preview.querySelector('img');
+  const previewButton = preview.querySelector('button');
+  const previewGlyph = previewButton.querySelector('.play-disc');
+  const previewTime = previewButton.querySelector('.preview-time');
+  const stills = preview.dataset.frames.split(' ');
+  const duration = stills.length * 2;
+  let elapsed = 0;
+  let started = 0;
+  let timer = null;
+
+  function pausePreview() {
+    if (timer === null) return;
+    elapsed = Math.min(duration, (performance.now() - started) / 1000);
+    clearInterval(timer);
+    timer = null;
+    previewButton.setAttribute('aria-pressed', 'false');
+    previewGlyph.textContent = elapsed >= duration ? '↻' : '▶';
+  }
+
+  function updatePreview() {
+    const time = Math.min(duration, (performance.now() - started) / 1000);
+    const index = Math.min(stills.length - 1, Math.floor(time / 2));
+    if (previewImage.getAttribute('src') !== stills[index]) previewImage.src = stills[index];
+    previewTime.textContent = Math.floor(time) + ' / ' + duration + ' s';
+    if (time >= duration) pausePreview();
+  }
+
+  previewButton.hidden = false;
+  previewButton.addEventListener('click', () => {
+    if (timer !== null) {
+      pausePreview();
+      return;
+    }
+    closeFilm();
+    if (elapsed >= duration) elapsed = 0;
+    started = performance.now() - elapsed * 1000;
+    previewButton.setAttribute('aria-pressed', 'true');
+    previewGlyph.textContent = 'Ⅱ';
+    previewTime.hidden = false;
+    timer = setInterval(updatePreview, 200);
+    updatePreview();
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) pausePreview();
+  });
+
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a.film-start');
+    if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    event.preventDefault();
+    closeFilm();
+    pausePreview();
+    const frame = document.createElement('iframe');
+    frame.title = link.dataset.title;
+    frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    frame.src = link.dataset.embed + '&autoplay=1';
+    link.hidden = true;
+    link.after(frame);
+    activeFilm = { link, frame };
+    frame.focus();
+  });
+
   const viewer = document.getElementById('viewer');
   if (typeof viewer.showModal !== 'function') return;
   const title = viewer.querySelector('#viewer-title');
   const media = viewer.querySelector('.viewer-media');
   const notes = viewer.querySelector('.viewer-notes');
-  const original = viewer.querySelector('.original');
   const buttons = [...viewer.querySelectorAll('[data-step]')];
   let group = [];
   let index = 0;
@@ -41,28 +114,14 @@
   }
 
   document.addEventListener('click', event => {
-    const link = event.target.closest('a[data-film],a[data-gallery]');
+    const link = event.target.closest('a[data-gallery]');
     if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
     event.preventDefault();
     opener = link;
     notes.replaceChildren();
-    original.hidden = !link.dataset.film;
-    if (link.dataset.film) {
-      group = [];
-      buttons.forEach(button => button.hidden = true);
-      const frame = document.createElement('iframe');
-      frame.title = link.dataset.title;
-      frame.src = 'https://drive.google.com/file/d/' + link.dataset.film + '/preview';
-      frame.allow = 'fullscreen; autoplay';
-      frame.allowFullscreen = true;
-      title.textContent = link.dataset.title;
-      original.href = link.href;
-      media.replaceChildren(frame);
-    } else {
-      group = [...document.querySelectorAll('a[data-gallery]')].filter(item => item.dataset.gallery === link.dataset.gallery);
-      index = group.indexOf(link);
-      showFrame();
-    }
+    group = [...document.querySelectorAll('a[data-gallery]')].filter(item => item.dataset.gallery === link.dataset.gallery);
+    index = group.indexOf(link);
+    showFrame();
     viewer.showModal();
     viewer.scrollTop = 0;
   });
