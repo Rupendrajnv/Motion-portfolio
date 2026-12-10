@@ -1012,6 +1012,29 @@
     color: var(--text3);
   }
   .portfolio-card-desc { margin-top: 8px; font-size: 12px; line-height: 1.5; color: var(--text2); }
+  #showreel {
+    max-width: 1920px;
+    padding: 100px 5vw 40px;
+    text-align: center;
+  }
+
+  .showreel-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(24px, 3vw, 56px);
+  }
+
+  .showreel-wrap button.yt-play-btn {
+    border: 0;
+    cursor: pointer;
+    pointer-events: auto;
+  }
+
+  .showreel-wrap button:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 4px;
+  }
+
   /* showreel caption + shining case study button */
   .showreel-meta {
     margin-top: 22px; display: flex; align-items: center; justify-content: space-between; gap: 20px;
@@ -1036,7 +1059,11 @@
   }
   .case-study-cta:hover { transform: translateY(-3px); filter: brightness(1.06); gap: 14px; color: #fff; }
   .case-study-cta svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  @media (min-width: 769px) and (max-width: 1199px) {
+    .showreel-meta { flex-direction: column; align-items: flex-start; gap: 12px; }
+  }
   @media (max-width: 768px) {
+    .showreel-grid { grid-template-columns: 1fr; gap: 40px; }
     .showreel-meta { flex-direction: column; align-items: stretch; text-align: center; }
     .case-study-cta { justify-content: center; }
   }
@@ -2385,37 +2412,66 @@
   </div><!-- /.hero-left -->
 </div>
 <!-- Showreel Section -->
-<section id="showreel" style="max-width:1000px; margin:0 auto; padding:100px 5vw 40px; text-align:center;">
+<section id="showreel">
   <div class="reveal">
     <div class="section-label" style="justify-content:center;">Showreel</div>
     <h2 class="section-heading" style="margin-bottom:44px;">A look at the <em style="color:var(--accent); font-style:normal;">work in motion</em></h2>
   </div>
-  <div class="showreel-feature reveal reveal-delay-1" style="max-width:900px; margin:0 auto;">
-    <div class="showreel-wrap">
-      <div class="yt-thumb large" data-id="DZ9hEQVkGCw" data-type="video" data-url="https://youtu.be/DZ9hEQVkGCw">
-        <img src="https://i.ytimg.com/vi/DZ9hEQVkGCw/maxresdefault.jpg" alt="Sequence fintech explainer" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/DZ9hEQVkGCw/hqdefault.jpg'" />
-        <div class="yt-play-btn">
-          <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
-        </div>
-        <div class="yt-fallback">
-          <p>This video can't be embedded here. Watch it on YouTube instead.</p>
-          <a href="https://youtu.be/DZ9hEQVkGCw" target="_blank" rel="noopener">
-            Watch on YouTube
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          </a>
+  <div class="showreel-grid">
+    <article class="showreel-feature reveal reveal-delay-1">
+      <div class="showreel-wrap">
+        <div class="yt-thumb large" data-id="DZ9hEQVkGCw" data-type="video" data-url="https://youtu.be/DZ9hEQVkGCw">
+          <img src="https://i.ytimg.com/vi/DZ9hEQVkGCw/maxresdefault.jpg" alt="Sequence fintech explainer" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/DZ9hEQVkGCw/hqdefault.jpg'" />
+          <button type="button" class="yt-play-btn" aria-label="Play the Sequence fintech explainer">
+            <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+          </button>
+          <div class="yt-fallback">
+            <p>This video can't be embedded here. Watch it on YouTube instead.</p>
+            <a href="https://youtu.be/DZ9hEQVkGCw" target="_blank" rel="noopener">
+              Watch on YouTube
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
         </div>
       </div>
-    </div>
-    <div class="showreel-meta">
-      <div class="showreel-meta-text">
-        <span class="showreel-meta-title">Sequence: Fintech Explainer</span>
-        <span class="showreel-meta-sub">Concept · Script, storyboard, design &amp; animation · 9 days</span>
+      <div class="showreel-meta">
+        <div class="showreel-meta-text">
+          <span class="showreel-meta-title">Sequence: Fintech Explainer</span>
+          <span class="showreel-meta-sub">Concept · Script, storyboard, design &amp; animation · 9 days</span>
+        </div>
+        <a href="sequence-case-study.html" class="case-study-cta" aria-label="Read the Sequence case study">
+          Read the case study
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
       </div>
-      <a href="sequence-case-study.html" class="case-study-cta">
-        Read the case study
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-    </div>
+    </article>
+    <article class="showreel-feature reveal reveal-delay-1">
+      <div class="showreel-wrap">
+        <div class="yt-thumb large" data-id="1IaqqYnAdqM" data-type="video" data-url="https://youtu.be/1IaqqYnAdqM">
+          <img src="images/agoda-one-story-four-languages.webp" width="1280" height="680" loading="lazy" decoding="async" alt="Agoda AI travel assistant concept film, Indian English version" />
+          <button type="button" class="yt-play-btn" aria-label="Play the Agoda concept film in Indian English">
+            <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+          </button>
+          <div class="yt-fallback">
+            <p>This video can't be embedded here. Watch it on YouTube instead.</p>
+            <a href="https://youtu.be/1IaqqYnAdqM" target="_blank" rel="noopener">
+              Watch on YouTube
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="showreel-meta">
+        <div class="showreel-meta-text">
+          <span class="showreel-meta-title">Agoda — One Story, Four Languages</span>
+          <span class="showreel-meta-sub">Independent concept · AI travel assistant · Motion design &amp; localization</span>
+        </div>
+        <a href="https://www.figma.com/design/8HuwzSjjM9XmQzn9jqOJaV/Agoda-%E2%80%94-One-Story--Four-Languages-%7C-Portfolio-Case-Study?node-id=8-2&amp;t=yGidatvrsRUDGaCS-1" class="case-study-cta" target="_blank" rel="noopener" aria-label="Read the Agoda case study in Figma (opens in a new tab)">
+          View in Figma
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </article>
   </div>
 </section>
 <!-- Marquee -->
