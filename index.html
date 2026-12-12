@@ -131,7 +131,7 @@
   #hero {
     position: relative;
     overflow: hidden;
-    min-height: 100vh;
+    min-height: 0;
     padding-top: 72px; /* nav height */
     display: flex;
     align-items: center;
@@ -145,7 +145,7 @@
     flex-direction: column;
     align-items: flex-start;
     justify-content: center;
-    padding: 80px 40px 80px 8vw;
+    padding: 80px 40px 48px 8vw;
     text-align: left;
     max-width: 620px;
   }
@@ -1014,7 +1014,7 @@
   .portfolio-card-desc { margin-top: 8px; font-size: 12px; line-height: 1.5; color: var(--text2); }
   #showreel {
     max-width: 1920px;
-    padding: 100px 5vw 40px;
+    padding: 36px 5vw 40px;
     text-align: center;
   }
 
@@ -1035,11 +1035,13 @@
     outline-offset: 4px;
   }
 
-  /* showreel caption + shining case study button */
+  /* Keep both case study actions aligned along the bottom of their cards. */
+  .showreel-feature { display: flex; flex-direction: column; }
   .showreel-meta {
-    margin-top: 22px; display: flex; align-items: center; justify-content: space-between; gap: 20px;
-    text-align: left; flex-wrap: wrap;
+    margin-top: 22px; flex: 1; display: flex; flex-direction: column;
+    align-items: flex-start; gap: 14px; text-align: left;
   }
+  .showreel-meta .case-study-cta { margin-top: auto; }
   .showreel-meta-title { display: block; font-family: var(--font-display); font-size: 18px; font-weight: 600; letter-spacing: -0.01em; color: var(--text); }
   .showreel-meta-sub { display: block; font-size: 13px; color: var(--text3); margin-top: 2px; }
   .case-study-cta {
@@ -1059,12 +1061,9 @@
   }
   .case-study-cta:hover { transform: translateY(-3px); filter: brightness(1.06); gap: 14px; color: #fff; }
   .case-study-cta svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-  @media (min-width: 769px) and (max-width: 1199px) {
-    .showreel-meta { flex-direction: column; align-items: flex-start; gap: 12px; }
-  }
   @media (max-width: 768px) {
     .showreel-grid { grid-template-columns: 1fr; gap: 40px; }
-    .showreel-meta { flex-direction: column; align-items: stretch; text-align: center; }
+    .showreel-meta { align-items: stretch; text-align: center; }
     .case-study-cta { justify-content: center; }
   }
   @media (prefers-reduced-motion: reduce) {
